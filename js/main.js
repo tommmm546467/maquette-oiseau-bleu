@@ -1,5 +1,5 @@
 /* Les Elles de l'Oiseau Bleu · scripts de la page
-   Écran d'entrée (2 s puis rideau), fondu du hero, en-tête, menu mobile,
+   Écran d'entrée (2 s puis rideau), en-tête, menu mobile,
    apparitions, aperçu des événements, visionneuse des espaces, formulaire. */
 (function () {
   'use strict';
@@ -8,7 +8,7 @@
 
   /* Écran d'entrée */
   var loader = document.getElementById('loader');
-  function demarrerHero() { document.dispatchEvent(new CustomEvent('oiseau:rideau')); }
+  function demarrerHero() {}
   if (!loader || calme) {
     if (loader) loader.remove();
     document.body.classList.remove('est-verrouille');
@@ -21,21 +21,6 @@
       demarrerHero();
     }, 2000);
   }
-
-  /* Hero : trois photos en fondu */
-  var slides = document.querySelectorAll('.hero__slide');
-  var points = document.querySelectorAll('.hero__points span');
-  var courant = 0;
-  document.addEventListener('oiseau:rideau', function () {
-    if (calme || slides.length < 2) return;
-    setInterval(function () {
-      slides[courant].classList.remove('est-active');
-      points[courant] && points[courant].classList.remove('est-actif');
-      courant = (courant + 1) % slides.length;
-      slides[courant].classList.add('est-active');
-      points[courant] && points[courant].classList.add('est-actif');
-    }, 5500);
-  }, { once: true });
 
   /* En-tête collé et lien courant */
   var entete = document.getElementById('entete');
